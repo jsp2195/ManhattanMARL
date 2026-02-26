@@ -1,0 +1,44 @@
+graph_path: manhattan_street_network.graphml
+seed: 42
+training_episodes: 10
+evaluation_episodes: 5
+checkpoint_dir: checkpoints
+
+graph:
+  default_capacity: 20.0
+  boundary_degree_threshold: 2
+
+env:
+  max_vehicles: 10000
+  max_steps: 600
+  step_duration: 1.0
+  alpha: 0.15
+  beta: 4.0
+  completion_bonus: 100.0
+  congestion_penalty_weight: 0.2
+  demand:
+    base_arrival_rate: 4.0
+    max_arrival_rate: 20.0
+    rush_hour_schedule:
+      - start: 120
+        end: 240
+        factor: 1.8
+      - start: 360
+        end: 480
+        factor: 1.5
+
+model:
+  hidden_sizes: [256, 256]
+  centralized_critic: false
+
+ppo:
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_eps: 0.2
+  value_clip_eps: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  learning_rate: 0.0003
+  epochs: 4
+  minibatch_size: 1024
+  max_grad_norm: 0.5
